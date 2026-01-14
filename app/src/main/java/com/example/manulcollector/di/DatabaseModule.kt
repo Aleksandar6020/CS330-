@@ -5,6 +5,10 @@ import androidx.room.Room
 import com.example.manulcollector.data.dao.ManulPostDao
 import com.example.manulcollector.data.dao.UserProfileDao
 import com.example.manulcollector.data.db.AppDatabase
+import com.example.manulcollector.data.repository.ManulPostRepository
+import com.example.manulcollector.data.repository.ManulPostRepositoryImpl
+import com.example.manulcollector.data.repository.UserProfileRepository
+import com.example.manulcollector.data.repository.UserProfileRepositoryImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -34,4 +38,16 @@ object DatabaseModule {
 
     @Provides
     fun provideUserProfileDao(db: AppDatabase): UserProfileDao = db.userProfileDao()
+
+    @Provides
+    @Singleton
+    fun provideManulPostRepository(dao: ManulPostDao): ManulPostRepository {
+        return ManulPostRepositoryImpl(dao)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserProfileRepository(dao: UserProfileDao): UserProfileRepository {
+        return UserProfileRepositoryImpl(dao)
+    }
 }
