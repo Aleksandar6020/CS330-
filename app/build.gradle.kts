@@ -63,6 +63,7 @@ dependencies {
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
+    implementation(libs.coil.compose)
     implementation("androidx.compose.runtime:runtime-saveable")
     kapt(libs.androidx.room.compiler)
     kapt(libs.hilt.compiler)

@@ -28,12 +28,12 @@ class CollectionViewModel @Inject constructor(
     }
 
     fun addDummyPost() {
+        addPost(title = "Test", description = "Demo", imageUrl = "")
+    }
+
+    fun addPost(title: String, description: String, imageUrl: String) {
         viewModelScope.launch {
-            repo.addPost(
-                title = "Test",
-                description = "Demo",
-                imageUrl = ""
-            )
+            repo.addPost(title = title, description = description, imageUrl = imageUrl)
         }
     }
 
