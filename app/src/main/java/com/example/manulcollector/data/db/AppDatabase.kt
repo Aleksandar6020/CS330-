@@ -9,7 +9,8 @@ import com.example.manulcollector.data.entity.UserProfileEntity
 
 @Database(
     entities = [ManulPostEntity::class, UserProfileEntity::class],
-    version = 1
+    version = 1,
+    exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun manulPostDao(): ManulPostDao

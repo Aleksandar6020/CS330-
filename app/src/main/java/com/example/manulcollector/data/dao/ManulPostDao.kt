@@ -13,6 +13,9 @@ interface ManulPostDao {
     @Query("SELECT * FROM manul_posts ORDER BY createdAt DESC")
     fun getAll(): Flow<List<ManulPostEntity>>
 
+    @Query("SELECT * FROM manul_posts ORDER BY createdAt DESC")
+    suspend fun getAllOnce(): List<ManulPostEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(post: ManulPostEntity)
 

@@ -7,8 +7,11 @@ import com.example.manulcollector.data.dao.UserProfileDao
 import com.example.manulcollector.data.db.AppDatabase
 import com.example.manulcollector.data.repository.ManulPostRepository
 import com.example.manulcollector.data.repository.ManulPostRepositoryImpl
+import com.example.manulcollector.data.repository.SyncRepository
+import com.example.manulcollector.data.repository.SyncRepositoryImpl
 import com.example.manulcollector.data.repository.UserProfileRepository
 import com.example.manulcollector.data.repository.UserProfileRepositoryImpl
+import com.example.manulcollector.network.ApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -49,5 +52,15 @@ object DatabaseModule {
     @Singleton
     fun provideUserProfileRepository(dao: UserProfileDao): UserProfileRepository {
         return UserProfileRepositoryImpl(dao)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSyncRepository(
+        api: ApiService,
+        postDao: ManulPostDao,
+        profileDao: UserProfileDao
+    ): SyncRepository {
+        return SyncRepositoryImpl(api, postDao, profileDao)
     }
 }
