@@ -21,26 +21,36 @@ class SyncViewModel @Inject constructor(
     fun downloadAll() {
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, message = "Downloading...")
-            val postsCount = repo.downloadPosts()
-            val profileOk = repo.downloadProfile()
-            val profileMsg = if (profileOk) "OK" else "FAIL"
-            _state.value = _state.value.copy(
-                isLoading = false,
-                message = "Downloaded posts: $postsCount, profile: $profileMsg"
-            )
+            try {
+                val postsCount = repo.downloadPosts()
+                val profileOk = repo.downloadProfile()
+                val profileMsg = if (profileOk) "OK" else "FAIL"
+                _state.value = _state.value.copy(
+                    isLoading = false,
+                    message = "Downloaded posts: $postsCount, profile: $profileMsg"
+                )
+            } catch (e: Exception) {
+                val msg = e.message ?: e.javaClass.simpleName
+                _state.value = SyncUiState(isLoading = false, message = "Sync failed: $msg")
+            }
         }
     }
 
     fun uploadAll() {
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, message = "Uploading...")
-            val postsCount = repo.uploadPosts()
-            val profileOk = repo.uploadProfile()
-            val profileMsg = if (profileOk) "OK" else "FAIL"
-            _state.value = _state.value.copy(
-                isLoading = false,
-                message = "Uploaded posts: $postsCount, profile: $profileMsg"
-            )
+            try {
+                val postsCount = repo.uploadPosts()
+                val profileOk = repo.uploadProfile()
+                val profileMsg = if (profileOk) "OK" else "FAIL"
+                _state.value = _state.value.copy(
+                    isLoading = false,
+                    message = "Uploaded posts: $postsCount, profile: $profileMsg"
+                )
+            } catch (e: Exception) {
+                val msg = e.message ?: e.javaClass.simpleName
+                _state.value = SyncUiState(isLoading = false, message = "Sync failed: $msg")
+            }
         }
     }
 }
