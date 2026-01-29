@@ -7,21 +7,25 @@ import com.example.manulcollector.network.dto.UserProfileDto
 
 fun ManulPostDto.toEntity(): ManulPostEntity {
     return ManulPostEntity(
-        id = id ?: 0,
+        id = 0,
+        remoteId = id,
         title = title,
         description = description,
         imageUrl = imageUrl,
-        rating = 3,
+        rating = rating,
+        syncStatus = "SYNCED",
+        isDeleted = false,
         createdAt = createdAt
     )
 }
 
 fun ManulPostEntity.toDto(): ManulPostDto {
     return ManulPostDto(
-        id = id,
+        id = remoteId,
         title = title,
         description = description,
         imageUrl = imageUrl,
+        rating = rating,
         createdAt = createdAt
     )
 }

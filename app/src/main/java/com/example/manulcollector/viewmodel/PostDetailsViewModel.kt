@@ -28,7 +28,11 @@ class PostDetailsViewModel @Inject constructor(
 
     fun updateRating(newRating: Int) {
         val post = _state.value.post ?: return
-        val updated = post.copy(rating = newRating.coerceIn(1, 5))
+        val updated = post.copy(
+            rating = newRating.coerceIn(1, 5),
+            syncStatus = "LOCAL",
+            isDeleted = false
+        )
         _state.value = _state.value.copy(post = updated)
         viewModelScope.launch {
             repo.upsert(updated)

@@ -70,6 +70,10 @@ fun PostDetailsScreen(
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(top = 12.dp)
         )
+        Text(
+            text = if (post.syncStatus == "SYNCED") "Status: Synced" else "Status: Local",
+            modifier = Modifier.padding(top = 4.dp)
+        )
         RatingStars(
             rating = post.rating,
             onRatingChange = vm::updateRating

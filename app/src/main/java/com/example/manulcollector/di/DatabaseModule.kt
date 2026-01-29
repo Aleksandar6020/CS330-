@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.example.manulcollector.data.dao.ManulPostDao
 import com.example.manulcollector.data.dao.UserProfileDao
 import com.example.manulcollector.data.db.AppDatabase
+import com.example.manulcollector.data.prefs.AppPreferences
 import com.example.manulcollector.data.repository.ManulPostRepository
 import com.example.manulcollector.data.repository.ManulPostRepositoryImpl
 import com.example.manulcollector.data.repository.SyncRepository
@@ -52,6 +53,12 @@ object DatabaseModule {
     @Singleton
     fun provideUserProfileRepository(dao: UserProfileDao): UserProfileRepository {
         return UserProfileRepositoryImpl(dao)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppPreferences(@ApplicationContext context: Context): AppPreferences {
+        return AppPreferences(context)
     }
 
     @Provides

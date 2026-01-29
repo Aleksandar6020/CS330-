@@ -21,7 +21,7 @@ class SyncRepositoryImpl @Inject constructor(
     }
 
     override suspend fun uploadPosts(): Int {
-        val local = postDao.getAllOnce()
+        val local = postDao.getActiveOnce()
         local.forEach { post ->
             api.createPost(post.toDto())
         }

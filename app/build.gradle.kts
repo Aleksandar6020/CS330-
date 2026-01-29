@@ -64,6 +64,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
     implementation(libs.coil.compose)
+    implementation(libs.androidx.datastore.preferences)
     implementation("androidx.compose.runtime:runtime-saveable")
     kapt(libs.androidx.room.compiler)
     kapt(libs.hilt.compiler)

@@ -94,7 +94,8 @@ fun CollectionScreen(navController: NavHostController) {
                                 navController.navigate("post/details/${post.id}")
                             },
                             onEdit = { navController.navigate("post/edit/${post.id}") },
-                            onDelete = { deleteTarget = post }
+                            onDelete = { deleteTarget = post },
+                            syncStatusLabel = if (post.syncStatus == "SYNCED") "Synced" else "Local"
                         )
                     }
                 }

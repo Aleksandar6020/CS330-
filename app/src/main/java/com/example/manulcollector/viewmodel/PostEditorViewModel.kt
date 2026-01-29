@@ -20,6 +20,7 @@ class PostEditorViewModel @Inject constructor(
     val state: StateFlow<PostEditorUiState> = _state.asStateFlow()
 
     private var currentId: Int? = null
+    private var currentRemoteId: Int? = null
     private var createdAt: Long = 0L
 
     fun load(id: Int) {
@@ -28,6 +29,7 @@ class PostEditorViewModel @Inject constructor(
             val post = repo.getById(id)
             if (post != null) {
                 currentId = post.id
+                currentRemoteId = post.remoteId
                 createdAt = post.createdAt
                 _state.value = _state.value.copy(
                     title = post.title,
@@ -66,10 +68,13 @@ class PostEditorViewModel @Inject constructor(
         val isEdit = _state.value.isEdit
         val entity = ManulPostEntity(
             id = if (isEdit) (currentId ?: 0) else 0,
+            remoteId = if (isEdit) currentRemoteId else null,
             title = title,
             description = _state.value.description,
             imageUrl = _state.value.imageUri,
             rating = _state.value.rating.coerceIn(1, 5),
+            syncStatus = "LOCAL",
+            isDeleted = false,
             createdAt = if (isEdit) createdAt else System.currentTimeMillis()
         )
         viewModelScope.launch {
@@ -82,10 +87,13 @@ class PostEditorViewModel @Inject constructor(
         val id = currentId ?: return
         val entity = ManulPostEntity(
             id = id,
+            remoteId = currentRemoteId,
             title = _state.value.title,
             description = _state.value.description,
             imageUrl = _state.value.imageUri,
             rating = _state.value.rating.coerceIn(1, 5),
+            syncStatus = "LOCAL",
+            isDeleted = false,
             createdAt = createdAt
         )
         viewModelScope.launch {

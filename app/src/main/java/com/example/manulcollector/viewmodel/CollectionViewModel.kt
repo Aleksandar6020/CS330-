@@ -23,7 +23,7 @@ class CollectionViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            repo.posts.collect { posts ->
+            repo.observeActive().collect { posts ->
                 allPosts = posts
                 updateItems()
             }

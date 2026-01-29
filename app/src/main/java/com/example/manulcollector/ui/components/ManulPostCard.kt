@@ -23,7 +23,8 @@ fun ManulPostCard(
     rating: Int,
     onOpenDetails: () -> Unit,
     onEdit: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    syncStatusLabel: String
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -34,6 +35,7 @@ fun ManulPostCard(
                 text = post.title,
                 fontWeight = FontWeight.Bold
             )
+            Text(text = syncStatusLabel)
             RatingStars(rating = rating)
             Text(
                 text = post.description,

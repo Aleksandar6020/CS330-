@@ -8,7 +8,7 @@ import javax.inject.Inject
 class ManulPostRepositoryImpl @Inject constructor(
     private val dao: ManulPostDao
 ) : ManulPostRepository {
-    override val posts: Flow<List<ManulPostEntity>> = dao.getAll()
+    override fun observeActive(): Flow<List<ManulPostEntity>> = dao.observeActive()
 
     override suspend fun addPost(title: String, description: String, imageUrl: String, rating: Int) {
         val post = ManulPostEntity(
@@ -17,13 +17,20 @@ class ManulPostRepositoryImpl @Inject constructor(
             description = description,
             imageUrl = imageUrl,
             rating = rating,
+            syncStatus = "LOCAL",
+            isDeleted = false,
             createdAt = System.currentTimeMillis()
         )
         dao.insert(post)
     }
 
     override suspend fun deletePost(post: ManulPostEntity) {
-        dao.delete(post)
+        if (post.remoteId == null) {
+            dao.deleteById(post.id)
+        } else {
+            val updated = post.copy(isDeleted = true, syncStatus = "PENDING_DELETE")
+            dao.insert(updated)
+        }
     }
 
     override suspend fun getById(id: Int): ManulPostEntity? {
@@ -32,5 +39,9 @@ class ManulPostRepositoryImpl @Inject constructor(
 
     override suspend fun upsert(post: ManulPostEntity) {
         dao.insert(post)
+    }
+
+    override suspend fun deleteLocal(postId: Int) {
+        dao.deleteById(postId)
     }
 }

@@ -16,6 +16,9 @@ interface ApiService {
     @POST("posts")
     suspend fun createPost(@Body post: ManulPostDto): ManulPostDto
 
+    @PUT("posts/{id}")
+    suspend fun updatePost(@Path("id") id: Int, @Body post: ManulPostDto): ManulPostDto
+
     @DELETE("posts/{id}")
     suspend fun deletePost(@Path("id") id: Int)
 
