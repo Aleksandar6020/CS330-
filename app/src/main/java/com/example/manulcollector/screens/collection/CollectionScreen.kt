@@ -90,6 +90,9 @@ fun CollectionScreen(navController: NavHostController) {
                         ManulPostCard(
                             post = post,
                             rating = post.rating,
+                            onOpenDetails = {
+                                navController.navigate("post/details/${post.id}")
+                            },
                             onEdit = { navController.navigate("post/edit/${post.id}") },
                             onDelete = { deleteTarget = post }
                         )

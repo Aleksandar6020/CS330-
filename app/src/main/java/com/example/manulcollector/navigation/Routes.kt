@@ -7,4 +7,5 @@ object Routes {
     const val ABOUT = "about"
     const val POST_ADD = "post/add"
     const val POST_EDIT = "post/edit/{id}"
+    const val POST_DETAILS = "post/details/{id}"
 }

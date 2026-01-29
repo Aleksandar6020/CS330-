@@ -8,6 +8,7 @@ import androidx.navigation.navArgument
 import androidx.navigation.NavType
 import com.example.manulcollector.screens.about.AboutScreen
 import com.example.manulcollector.screens.collection.CollectionScreen
+import com.example.manulcollector.screens.post.PostDetailsScreen
 import com.example.manulcollector.screens.post.PostEditorScreen
 import com.example.manulcollector.screens.profile.ProfileScreen
 import com.example.manulcollector.screens.sync.SyncScreen
@@ -33,6 +34,17 @@ fun NavGraph(
             val id = backStackEntry.arguments?.getInt("id") ?: 0
             PostEditorScreen(
                 postId = id,
+                onClose = { navController.popBackStack() }
+            )
+        }
+        composable(
+            Routes.POST_DETAILS,
+            arguments = listOf(navArgument("id") { type = NavType.IntType })
+        ) { backStackEntry ->
+            val id = backStackEntry.arguments?.getInt("id") ?: 0
+            PostDetailsScreen(
+                postId = id,
+                onEdit = { navController.navigate("post/edit/$id") },
                 onClose = { navController.popBackStack() }
             )
         }

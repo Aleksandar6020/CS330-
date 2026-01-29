@@ -21,10 +21,14 @@ import com.example.manulcollector.data.entity.ManulPostEntity
 fun ManulPostCard(
     post: ManulPostEntity,
     rating: Int,
+    onOpenDetails: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = onOpenDetails
+    ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(
                 text = post.title,
