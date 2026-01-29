@@ -5,4 +5,6 @@ object Routes {
     const val PROFILE = "profile"
     const val SYNC = "sync"
     const val ABOUT = "about"
+    const val POST_ADD = "post/add"
+    const val POST_EDIT = "post/edit/{id}"
 }

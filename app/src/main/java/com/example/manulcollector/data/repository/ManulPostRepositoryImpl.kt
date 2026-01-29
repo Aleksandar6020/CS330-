@@ -10,12 +10,13 @@ class ManulPostRepositoryImpl @Inject constructor(
 ) : ManulPostRepository {
     override val posts: Flow<List<ManulPostEntity>> = dao.getAll()
 
-    override suspend fun addPost(title: String, description: String, imageUrl: String) {
+    override suspend fun addPost(title: String, description: String, imageUrl: String, rating: Int) {
         val post = ManulPostEntity(
             id = 0,
             title = title,
             description = description,
             imageUrl = imageUrl,
+            rating = rating,
             createdAt = System.currentTimeMillis()
         )
         dao.insert(post)
@@ -23,5 +24,13 @@ class ManulPostRepositoryImpl @Inject constructor(
 
     override suspend fun deletePost(post: ManulPostEntity) {
         dao.delete(post)
+    }
+
+    override suspend fun getById(id: Int): ManulPostEntity? {
+        return dao.getById(id)
+    }
+
+    override suspend fun upsert(post: ManulPostEntity) {
+        dao.insert(post)
     }
 }

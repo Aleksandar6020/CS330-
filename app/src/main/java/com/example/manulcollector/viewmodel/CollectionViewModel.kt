@@ -13,8 +13,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.math.abs
-
 @HiltViewModel
 class CollectionViewModel @Inject constructor(
     private val repo: ManulPostRepository
@@ -45,12 +43,17 @@ class CollectionViewModel @Inject constructor(
     }
 
     fun addDummyPost() {
-        addPost(title = "Test", description = "Demo", imageUrl = "")
+        addPost(title = "Test", description = "Demo", imageUrl = "", rating = 3)
     }
 
-    fun addPost(title: String, description: String, imageUrl: String) {
+    fun addPost(title: String, description: String, imageUrl: String, rating: Int) {
         viewModelScope.launch {
-            repo.addPost(title = title, description = description, imageUrl = imageUrl)
+            repo.addPost(
+                title = title,
+                description = description,
+                imageUrl = imageUrl,
+                rating = rating
+            )
         }
     }
 
@@ -91,26 +94,20 @@ class CollectionViewModel @Inject constructor(
         }
 
         val filteredByRating = filteredByQuery.filter { post ->
-            val rating = ratingFor(post)
             when (filter) {
                 RatingFilter.ALL -> true
-                RatingFilter.FIVE -> rating >= 5
-                RatingFilter.FOUR_PLUS -> rating >= 4
-                RatingFilter.THREE_PLUS -> rating >= 3
+                RatingFilter.FIVE -> post.rating >= 5
+                RatingFilter.FOUR_PLUS -> post.rating >= 4
+                RatingFilter.THREE_PLUS -> post.rating >= 3
             }
         }
 
         return when (sort) {
             SortMode.NEWEST -> filteredByRating.sortedByDescending { it.createdAt }
             SortMode.HIGHEST_RATED -> filteredByRating.sortedWith(
-                compareByDescending<ManulPostEntity> { ratingFor(it) }
+                compareByDescending<ManulPostEntity> { it.rating }
                     .thenByDescending { it.createdAt }
             )
         }
-    }
-
-    private fun ratingFor(post: ManulPostEntity): Int {
-        val base = if (post.id != 0) post.id else (post.createdAt % 1000).toInt()
-        return (abs(base) % 5) + 1
     }
 }

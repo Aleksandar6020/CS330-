@@ -11,6 +11,7 @@ fun ManulPostDto.toEntity(): ManulPostEntity {
         title = title,
         description = description,
         imageUrl = imageUrl,
+        rating = 3,
         createdAt = createdAt
     )
 }

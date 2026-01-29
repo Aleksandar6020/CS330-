@@ -1,6 +1,5 @@
 package com.example.manulcollector.screens.collection
 
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -24,20 +23,20 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
 import com.example.manulcollector.data.entity.ManulPostEntity
+import com.example.manulcollector.navigation.Routes
 import com.example.manulcollector.ui.components.ConfirmDialog
 import com.example.manulcollector.ui.components.FilterChips
 import com.example.manulcollector.ui.components.ManulPostCard
 import com.example.manulcollector.ui.components.SearchBar
 import com.example.manulcollector.ui.components.SortMenu
 import com.example.manulcollector.viewmodel.CollectionViewModel
-import kotlin.math.abs
 
 @Composable
-fun CollectionScreen() {
+fun CollectionScreen(navController: NavHostController) {
     val vm: CollectionViewModel = hiltViewModel()
     val state by vm.state.collectAsState()
     var selectedImageUri by rememberSaveable { mutableStateOf("") }
@@ -47,7 +46,6 @@ fun CollectionScreen() {
         selectedImageUri = uri?.toString().orEmpty()
     }
     var deleteTarget by remember { mutableStateOf<ManulPostEntity?>(null) }
-    val context = LocalContext.current
 
     Box(
         modifier = Modifier
@@ -78,7 +76,7 @@ fun CollectionScreen() {
                     Button(onClick = { imagePicker.launch("image/*") }) {
                         Text(text = "Pick image")
                     }
-                    Button(onClick = { vm.addPost("Test", "Demo", selectedImageUri) }) {
+                    Button(onClick = { vm.addPost("Test", "Demo", selectedImageUri, 3) }) {
                         Text(text = "Add test post")
                     }
                 }
@@ -91,14 +89,8 @@ fun CollectionScreen() {
                     items(state.items) { post ->
                         ManulPostCard(
                             post = post,
-                            rating = ratingFor(post),
-                            onEdit = {
-                                Toast.makeText(
-                                    context,
-                                    "Edit next step",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            },
+                            rating = post.rating,
+                            onEdit = { navController.navigate("post/edit/${post.id}") },
                             onDelete = { deleteTarget = post }
                         )
                     }
@@ -107,9 +99,7 @@ fun CollectionScreen() {
         }
 
         FloatingActionButton(
-            onClick = {
-                Toast.makeText(context, "Add/Edit next step", Toast.LENGTH_SHORT).show()
-            },
+            onClick = { navController.navigate(Routes.POST_ADD) },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(4.dp)
@@ -120,8 +110,8 @@ fun CollectionScreen() {
 
     if (deleteTarget != null) {
         ConfirmDialog(
-            title = "Удалить пост?",
-            text = "Вы уверены, что хотите удалить этот пост?",
+            title = "Delete post?",
+            text = "Are you sure you want to delete this post?",
             onConfirm = {
                 vm.deletePost(deleteTarget!!)
                 deleteTarget = null
@@ -129,10 +119,4 @@ fun CollectionScreen() {
             onDismiss = { deleteTarget = null }
         )
     }
-}
-
-private fun ratingFor(post: ManulPostEntity): Int {
-    val base = if (post.id != 0) post.id else (post.createdAt % 1000).toInt()
-    val normalized = abs(base)
-    return (normalized % 5) + 1
 }

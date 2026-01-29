@@ -9,5 +9,6 @@ data class ManulPostEntity(
     val title: String,
     val description: String,
     val imageUrl: String,
+    val rating: Int = 3,
     val createdAt: Long
 )
