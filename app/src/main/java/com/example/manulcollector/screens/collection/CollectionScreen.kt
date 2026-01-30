@@ -72,14 +72,6 @@ fun CollectionScreen(navController: NavHostController) {
                     selected = state.sort,
                     onSelected = vm::onSortChange
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { imagePicker.launch("image/*") }) {
-                        Text(text = "Pick image")
-                    }
-                    Button(onClick = { vm.addPost("Test", "Demo", selectedImageUri, 3) }) {
-                        Text(text = "Add test post")
-                    }
-                }
             }
 
             if (state.items.isEmpty()) {

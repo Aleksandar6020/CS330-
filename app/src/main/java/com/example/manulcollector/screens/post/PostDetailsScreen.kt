@@ -92,6 +92,9 @@ fun PostDetailsScreen(
                 .padding(top = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            OutlinedButton(onClick = onClose) {
+                Text(text = "Back")
+            }
             Button(onClick = onEdit) {
                 Text(text = "Edit")
             }

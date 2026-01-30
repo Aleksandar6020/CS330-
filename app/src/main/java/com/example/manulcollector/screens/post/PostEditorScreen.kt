@@ -77,6 +77,15 @@ fun PostEditorScreen(
                 .padding(top = 12.dp),
             maxLines = 4
         )
+        OutlinedTextField(
+            value = state.imageUri,
+            onValueChange = vm::setImageUri,
+            label = { Text(text = "Image URL") },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp),
+            singleLine = true
+        )
         Text(
             text = "Rating",
             modifier = Modifier.padding(top = 12.dp)
@@ -96,12 +105,6 @@ fun PostEditorScreen(
                     overflow = TextOverflow.Clip
                 )
             }
-        }
-        Button(
-            onClick = { imagePicker.launch("image/*") },
-            modifier = Modifier.padding(top = 12.dp)
-        ) {
-            Text(text = "Pick image")
         }
         if (state.imageUri.isNotBlank()) {
             AsyncImage(

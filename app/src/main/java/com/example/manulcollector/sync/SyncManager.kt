@@ -1,8 +1,10 @@
 package com.example.manulcollector.sync
 
 import com.example.manulcollector.data.dao.ManulPostDao
+import com.example.manulcollector.data.dao.UserProfileDao
 import com.example.manulcollector.data.prefs.AppPreferences
 import com.example.manulcollector.network.ApiService
+import com.example.manulcollector.network.UserHeaderInterceptor
 import com.example.manulcollector.network.mapper.toDto
 import com.example.manulcollector.network.mapper.toEntity
 import kotlinx.coroutines.flow.first
@@ -18,9 +20,12 @@ data class SyncResult(
     val lastSyncAt: Long
 )
 
+
+
 class SyncManager @Inject constructor(
     private val prefs: AppPreferences,
-    private val postDao: ManulPostDao
+    private val postDao: ManulPostDao,
+    private val userProfileDao: UserProfileDao
 ) {
     suspend fun syncNow(): SyncResult {
         val apiUrl = normalizeUrl(prefs.apiUrlFlow.first())
@@ -86,7 +91,9 @@ class SyncManager @Inject constructor(
     }
 
     private fun createApi(baseUrl: String): ApiService {
-        val client = OkHttpClient.Builder().build()
+        val client = OkHttpClient.Builder()
+            .addInterceptor(UserHeaderInterceptor(userProfileDao))
+            .build()
         val retrofit = Retrofit.Builder()
             .baseUrl(baseUrl)
             .client(client)
@@ -98,4 +105,6 @@ class SyncManager @Inject constructor(
     private fun normalizeUrl(url: String): String {
         return if (url.endsWith("/")) url else "$url/"
     }
+
+
 }
