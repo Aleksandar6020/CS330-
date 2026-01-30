@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,7 +26,7 @@ fun AboutScreen() {
         Text(text = "Manul Collector", style = MaterialTheme.typography.headlineMedium)
         Text(text = "Version 1.0.0", style = MaterialTheme.typography.bodyMedium)
 
-        Divider()
+        HorizontalDivider()
 
         Text(text = "Features", style = MaterialTheme.typography.titleMedium)
         Text("• Offline collection (Room)")
@@ -34,12 +35,12 @@ fun AboutScreen() {
         Text("• Manual sync with json-server")
         Text("• Local / Synced status + lastSyncAt")
 
-        Divider()
+        HorizontalDivider()
 
         Text(text = "Tech", style = MaterialTheme.typography.titleMedium)
         Text("• Jetpack Compose, Hilt, Room, Retrofit, Coil")
 
-        Divider()
+        HorizontalDivider()
 
         Text(text = "Credits", style = MaterialTheme.typography.titleMedium)
         Text("• Images: Manulization (educational use)")
