@@ -49,11 +49,9 @@ class SyncManager @Inject constructor(
                 uploaded++
             } else {
                 val remoteId = post.remoteId
-                if (remoteId != null) {
-                    api.updatePost(remoteId, post.toDto().copy(id = remoteId))
-                    postDao.insert(post.copy(syncStatus = "SYNCED", isDeleted = false))
-                    uploaded++
-                }
+                api.updatePost(remoteId, post.toDto().copy(id = remoteId))
+                postDao.insert(post.copy(syncStatus = "SYNCED", isDeleted = false))
+                uploaded++
             }
         }
 

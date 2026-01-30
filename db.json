@@ -1,0 +1,25 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Manul in the snow",
+      "description": "A Pallas's cat in winter coat.",
+      "imageUrl": "https://cdn.manulization.ru/images/pfKnJmjFb5M7NXy0_mw-1024.webp",
+      "rating": 5,
+      "createdAt": 1700000000000
+    },
+    {
+      "id": 2,
+      "title": "Sleepy manul",
+      "description": "Manul resting on a rock.",
+      "imageUrl": "",
+      "rating": 4,
+      "createdAt": 1700000100000
+    }
+  ],
+  "profile": {
+    "id": 1,
+    "nickname": "Alex",
+    "avatarUrl": ""
+  }
+}
